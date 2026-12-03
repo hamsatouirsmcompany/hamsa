@@ -1,5 +1,5 @@
 // ===== كود مشترك بين كل الصفحات =====
-window.__API = window.__API || 'https://script.google.com/macros/s/AKfycbxRr2PYw2kkY9TiAGVT0MfswIBsxYPtrVuRBvXjzrOTVdr7ueGHOSLjHkUEZkshPmEOFg/exec';
+window.__API = window.__API || 'https://script.google.com/macros/s/AKfycbzNXvoU219w5wFhaBFP5ZbcOojk9P81CEsPBsQJLgwszEBw15cFUwUE633Tjmkdryw0WQ/exec';
 const API = window.__API;
 const WA = '201026666454';
 const $ = s => document.querySelector(s);
