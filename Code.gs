@@ -10,7 +10,7 @@ const NOTIFY_EMAIL = ''; // اختياري: إيميل يوصله تنبيه ع�
 const COLS = {
   Offers: ['id','title','category','priceFrom','price','details','hotel','stars','city','airline','duration','image','status','updatedBy','updatedAt'],
   Leads: ['id','time','name','phone','governorate','service','people','travelDate','payment','notes','status','account'],
-  Users: ['username','name','role','salt','hash','active','created'],
+  Users: ['username','name','role','salt','hash','active','created','phone','email'],
   Log: ['time','user','action','offerId','data'],
   Favs: ['username','ids'],
   Live: ['key','value'],
@@ -58,10 +58,13 @@ function upsert(n, key, o, fix) { // أسرع: يقرأ العمود المفت�
 const bust = () => CacheService.getScriptCache().remove('pub'); // يمسح كاش صفحة الزوار بعد أي تعديل
 function log(user, action, offerId, data) { sh('Log').appendRow([now(), user, action, offerId || '', JSON.stringify(data || '')]); }
 function hash(p, s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s + p).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
-function addUserRow(username, name, role, pass) {
-  const salt = Utilities.getUuid();
-  upsert('Users', 'username', { username, name, role, salt, hash: hash(pass, salt), active: true }, (old, n) => { n.created = old && old.created ? old.created : now(); }); // تاريخ التسجيل (بيتحفظ أول مرة بس)
+function addUserRow(username, name, role, pass, phone, email) {
+  const salt = Utilities.getUuid(), o = { username, name, role, salt, hash: hash(pass, salt), active: true };
+  if (phone !== undefined) o.phone = phone ? "'" + phone : ''; // الأبوستروف عشان الشيت ما يشيلش الصفر من أول الرقم
+  if (email !== undefined) o.email = email || '';
+  upsert('Users', 'username', o, (old, n) => { n.created = old && old.created ? old.created : now(); }); // تاريخ التسجيل (بيتحفظ أول مرة بس)
 }
+const phoneKey = v => normId(String(v == null ? '' : v).replace(/[^\d+]/g, ''));
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 // يوحّد المعرّف: إيميل -> حروف صغيرة، موبايل -> أرقام بس بصيغة 01xxxxxxxxx، غير كده يرجّعه زي ما هو (زي admin)
@@ -98,7 +101,7 @@ function auth(token, ownerOnly, anyRole) {
 function login(u, p) {
   u = normId(u); const c = CacheService.getScriptCache(), k = 'f_' + u.toLowerCase();
   if (Number(c.get(k) || 0) >= 5) throw new Error('محاولات كتير. جرّب بعد 10 دقايق');
-  const user = rows('Users').find(x => String(x.username).toLowerCase() === u.toLowerCase() && x.active === true);
+  const user = rows('Users').find(x => x.active === true && (String(x.username).toLowerCase() === u.toLowerCase() || (x.phone && phoneKey(x.phone) === u) || (x.email && String(x.email).toLowerCase() === u.toLowerCase())));
   if (!user || user.hash !== hash(p, user.salt)) { c.put(k, String(Number(c.get(k) || 0) + 1), 600); throw new Error('بيانات الدخول غلط'); }
   const token = Utilities.getUuid() + Utilities.getUuid();
   c.put('s_' + token, String(user.username), 21600);
@@ -120,19 +123,19 @@ function doGet(e) {
         'اسم العميل': r['اسم العميل'], 'المجموعه': r['المجموعه'], 'المجاني': r['المجاني'], 'الجائزة': r['الجائزة']
       }));
       w = JSON.stringify({ winners: list });
-      try { c.put('win', w, 120); } catch (x) {}
+      try { c.put('win', w, 300); } catch (x) {}
     }
     return ContentService.createTextOutput(w).setMimeType(ContentService.MimeType.JSON);
   }
   if (e && e.parameter && e.parameter.action === 'live') { // بيانات البث (بدون الـ WHIP السري)
     let l = c.get('live');
-    if (!l) { l = JSON.stringify({ live: liveCfg() }); try { c.put('live', l, 15); } catch (x) {} }
+    if (!l) { l = JSON.stringify({ live: liveCfg() }); try { c.put('live', l, 30); } catch (x) {} }
     return ContentService.createTextOutput(l).setMimeType(ContentService.MimeType.JSON);
   }
   let j = c.get('pub');
   if (!j) {
     j = JSON.stringify({ offers: rows('Offers').filter(o => o.status === 'active').map(o => { delete o.updatedBy; return o; }) });
-    try { c.put('pub', j, 120); } catch (x) {}
+    try { c.put('pub', j, 300); } catch (x) {}
   }
   return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
 }
@@ -144,16 +147,23 @@ function doPost(e) {
       case 'login': return out(login(d.u, d.p));
       case 'register': {
         const c = CacheService.getScriptCache(), n = Number(c.get('reg') || 0);
-        if (n >= 30) throw new Error('حاول مرة تانية بعد شوية');
-        const email = normId(d.email), name = String(d.name || '').trim().slice(0, 60);
+        if (n >= 120) throw new Error('حاول مرة تانية بعد شوية');
+        const name = String(d.name || '').trim().slice(0, 60), username = String(d.username || '').trim().toLowerCase();
+        const phone = phoneKey(d.phone), email = String(d.email || '').trim().toLowerCase();
         if (name.length < 2) throw new Error('اكتب اسمك');
-        const isMail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && email.length <= 80, isPhone = /^\d{8,15}$/.test(email);
-        if (!isMail && !isPhone) throw new Error('اكتب إيميل أو رقم موبايل صحيح');
+        if (!/^(?=.*[a-z])[a-z0-9_.]{3,20}$/.test(username)) throw new Error('اليوزر نيم: من 3 لـ 20 حرف إنجليزي أو أرقام أو _ أو .');
+        if (!/^\d{8,15}$/.test(phone)) throw new Error('اكتب رقم موبايل صحيح');
+        if (email && !(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && email.length <= 80)) throw new Error('الإيميل مش بصيغة صحيحة');
         if (String(d.password || '').length < 8) throw new Error('كلمة السر 8 حروف أو أكتر');
-        if (rows('Users').some(x => String(x.username).toLowerCase() === email)) throw new Error('الإيميل أو الرقم ده مسجّل قبل كده. سجّل دخول');
+        rows('Users').forEach(x => {
+          const un = String(x.username).toLowerCase();
+          if (un === username) throw new Error('اليوزر نيم ده مستخدم، اختار غيره');
+          if (un === phone || phoneKey(x.phone) === phone) throw new Error('الرقم ده مسجّل قبل كده. سجّل دخول');
+          if (email && (un === email || String(x.email || '').toLowerCase() === email)) throw new Error('الإيميل ده مسجّل قبل كده');
+        });
         c.put('reg', String(n + 1), 3600);
-        addUserRow(email, name, 'visitor', d.password);
-        if (NOTIFY_EMAIL) try { MailApp.sendEmail(NOTIFY_EMAIL, 'حساب زائر جديد على الموقع', name + ' — ' + email); } catch (x) {}
+        addUserRow(username, name, 'visitor', d.password, phone, email);
+        if (NOTIFY_EMAIL) try { MailApp.sendEmail(NOTIFY_EMAIL, 'حساب زائر جديد على الموقع', name + ' — ' + phone + (email ? ' — ' + email : '')); } catch (x) {}
         return out({ ok: true });
       }
       case 'favs': case 'toggleFav': {
