@@ -72,7 +72,10 @@ async function load() {
   try { const j = await (await fetch(API + '?action=live')).json(); if (j && j.live) { draw(j.live); try { localStorage.setItem('hm_live', JSON.stringify(j.live)); } catch (e) {} } } catch (e) {}
 }
 try { draw(JSON.parse(localStorage.getItem('hm_live') || 'null')); } catch (e) { draw(null); }
-load(); setInterval(() => { if (!document.hidden) load(); }, 15000);
+load();
+// كل 30-45 ثانية (عشوائي) عشان آلاف المشاهدين ما يضربوش السيرفر مع بعض، وبيحدّث فورًا لما ترجع للصفحة
+(function tick() { setTimeout(() => { if (!document.hidden) load(); tick(); }, 30000 + Math.random() * 15000); })();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 </script>
 </body>
 </html>
