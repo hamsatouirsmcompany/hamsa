@@ -433,7 +433,7 @@ body{font-feature-settings:"kern"}
 header{min-height:76px;padding-inline:clamp(16px,5vw,72px);box-shadow:0 2px 14px #05384f0c}
 header>a:first-child{min-width:132px;min-height:46px;justify-content:center}
 header>a:first-child:after{content:none}
-header>a:first-child.logo-missing:after{content:"همسة للسياحة";display:block;color:var(--hd);font-weight:700;font-size:1.1rem;white-space:nowrap}
+header>a:first-child.logo-missing:after{content:"خُطى للحج والعمرة";display:block;color:var(--hd);font-weight:700;font-size:1.1rem;white-space:nowrap}
 .ph{position:relative;isolation:isolate;overflow:hidden;padding:clamp(36px,6vw,68px) 5vw clamp(26px,4vw,42px);background:radial-gradient(ellipse at 50% -30%,#e7a13138,transparent 58%),linear-gradient(180deg,#fff9e8,#fff 92%)}
 .ph:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;border:1px solid #c98a1d26;border-radius:50%;inset-inline-start:-90px;bottom:-145px;box-shadow:0 0 0 24px #c98a1d08,0 0 0 48px #c98a1d05}
 .ph h1{letter-spacing:-.025em}

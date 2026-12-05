@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = sessionStorage.getItem('t'), me = null;
 try { me = JSON.parse(sessionStorage.getItem('me') || 'null'); } catch (e) {}
-const waEl = $('#wa'); if (waEl) waEl.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن برامج همسة للسياحة');
+const waEl = $('#wa'); if (waEl) waEl.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن برامج خُطى للحج والعمرة');
 
 async function api(action, data = {}) {
   const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ action, token, ...data }) })).json();

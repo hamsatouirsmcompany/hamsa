@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>البث المباشر | همسة للسياحة</title>
-<meta name="description" content="شاهد البث المباشر من همسة للسياحة.">
+<title>البث المباشر | خُطى للحج والعمرة</title>
+<meta name="description" content="شاهد البث المباشر من خُطى للحج والعمرة.">
 <link rel="icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,12 +33,12 @@
 </style>
 </head>
 <body>
-<header><a href="index.html" aria-label="همسة للسياحة"><img src="images/logo-header.webp" width="164" height="120" alt="همسة للسياحة" style="height:60px;display:block;width:auto" onerror="this.parentNode.classList.add('logo-missing');this.remove()"></a>
+<header><a href="index.html" aria-label="خُطى للحج والعمرة"><img src="images/logo-header.webp" width="164" height="120" alt="خُطى للحج والعمرة" style="height:60px;display:block;width:auto" onerror="this.parentNode.classList.add('logo-missing');this.remove()"></a>
 <nav class="nv" aria-label="التنقل"><a href="index.html">الرئيسية</a><a href="offers.html">العروض</a><a href="hotels.html">الفنادق</a><a href="gallery.html">الصور</a><a href="winners.html">الفائزون</a><a href="live.html" aria-current="page">البث المباشر</a></nav>
 <span class="acts"><button id="adminBtn" type="button" hidden>لوحة التحكم</button> <button id="loginBtn" type="button">تسجيل الدخول</button></span></header>
 <div class="ph"><span class="lb" id="lbd">البث المباشر</span><h1 id="lt">البث المباشر</h1><p id="ls"></p></div>
 <main><div class="lw"><div class="lp" id="lp" aria-live="polite"></div><div class="ln" id="ln" hidden></div><div class="lo" id="lo" hidden></div></div></main>
-<footer>همسة للسياحة — ترخيص رقم 2244 فئة (أ) · 37 ش بهاء الدين الغتوري، سيدي جابر، الإسكندرية<br>جميع الحقوق محفوظة ©</footer>
+<footer>خُطى للحج والعمرة — ترخيص رقم 2244 فئة (أ) · 37 ش بهاء الدين الغتوري، سيدي جابر، الإسكندرية<br>جميع الحقوق محفوظة ©</footer>
 <a class="btn wa" id="wa" target="_blank" rel="noopener">واتساب</a>
 <script src="common.js"></script>
 <script src="live.js"></script>
@@ -55,11 +55,11 @@ function draw(c) {
   c = c || {}; const st = ST[c.status] ? c.status : 'off', L = liveSrc(c.url), box = $('#lp');
   $('#lt').textContent = c.title || 'البث المباشر'; $('#ls').textContent = c.desc || '';
   $('#lbd').textContent = ST[st]; $('#lbd').className = 'lb' + (st === 'live' ? ' live' : '');
-  document.title = (st === 'live' ? '🔴 ' : '') + (c.title || 'البث المباشر') + ' | همسة للسياحة';
+  document.title = (st === 'live' ? '🔴 ' : '') + (c.title || 'البث المباشر') + ' | خُطى للحج والعمرة';
   if (st === 'live' && L) {
     if (cur !== L.src) {
       cur = L.src; box.className = 'lp ' + L.k;
-      box.innerHTML = `<iframe src="${esc(L.src)}" title="البث المباشر" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${L.k === 'fb' ? '<div class="sh"></div>' : ''}<span class="lg"><img src="images/logo-live.webp" alt="همسة للسياحة"></span>${L.k === 'yt' ? '<button class="um" type="button">🔊 تشغيل الصوت</button>' : ''}`;
+      box.innerHTML = `<iframe src="${esc(L.src)}" title="البث المباشر" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${L.k === 'fb' ? '<div class="sh"></div>' : ''}<span class="lg"><img src="images/logo-live.webp" alt="خُطى للحج والعمرة"></span>${L.k === 'yt' ? '<button class="um" type="button">🔊 تشغيل الصوت</button>' : ''}`;
     }
   } else {
     cur = ''; box.className = 'lp';
