@@ -9,7 +9,7 @@ import 'splash.dart';
 import 'admin_offers.dart';
 import 'broadcast.dart';
 
-const navy = Color(0xFF05384F), gold = Color(0xFFE7A131), tint = Color(0xFFFFF4DE);
+const navy = Color(0xFF14295F), gold = Color(0xFFF5C50F), tint = Color(0xFFFFF8DC);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +21,7 @@ class HamsaApp extends StatelessWidget {
   const HamsaApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'خُطى للحج والعمرة',
+        title: 'همسة للسياحة',
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
@@ -30,7 +30,7 @@ class HamsaApp extends StatelessWidget {
           useMaterial3: true,
           fontFamily: 'SFMada',
           colorScheme: ColorScheme.fromSeed(seedColor: navy, primary: navy, secondary: gold),
-          appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: navy, surfaceTintColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0, centerTitle: true, shape: Border(bottom: BorderSide(color: gold, width: 3))),
+          appBarTheme: const AppBarTheme(backgroundColor: navy, foregroundColor: Colors.white, centerTitle: true),
           navigationBarTheme: const NavigationBarThemeData(indicatorColor: gold, backgroundColor: Colors.white),
         ),
         home: const SplashPage(),
@@ -63,7 +63,7 @@ class _HomeS extends State<Home> {
     Widget line(bool right) => Expanded(
           child: Container(
             height: 2.4,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(2), gradient: LinearGradient(colors: right ? const [gold, Color(0x00E7A131)] : const [Color(0x00E7A131), gold])),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(2), gradient: LinearGradient(colors: right ? const [gold, Color(0x00F5C50F)] : const [Color(0x00F5C50F), gold])),
           ),
         );
     return AnimatedSwitcher(
@@ -78,7 +78,7 @@ class _HomeS extends State<Home> {
           const SizedBox(width: 10),
           const Text('✦', style: TextStyle(color: gold, fontSize: 15)),
           const SizedBox(width: 10),
-          Text(titles[i], style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: navy, letterSpacing: .4, height: 1.2, shadows: [Shadow(color: Color(0x99E7A131), offset: Offset(2.2, 2.2))])),
+          Text(titles[i], style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: navy, letterSpacing: .4, height: 1.2, shadows: [Shadow(color: Color(0x99F5C50F), offset: Offset(2.2, 2.2))])),
           const SizedBox(width: 10),
           const Text('✦', style: TextStyle(color: gold, fontSize: 15)),
           const SizedBox(width: 10),
@@ -99,7 +99,7 @@ class _HomeS extends State<Home> {
           curve: Curves.easeOutCubic,
           margin: const EdgeInsets.symmetric(horizontal: 3),
           padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(color: sel ? gold : Colors.transparent, borderRadius: BorderRadius.circular(20), boxShadow: sel ? const [BoxShadow(color: Color(0x44C98A1D), blurRadius: 10, offset: Offset(0, 3))] : null),
+          decoration: BoxDecoration(color: sel ? gold : Colors.transparent, borderRadius: BorderRadius.circular(20), boxShadow: sel ? const [BoxShadow(color: Color(0x44D49B00), blurRadius: 10, offset: Offset(0, 3))] : null),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             AnimatedScale(scale: sel ? 1.18 : 1.0, duration: const Duration(milliseconds: 260), curve: Curves.easeOutBack, child: Icon(_icons[k][sel ? 1 : 0] as IconData, size: 24, color: sel ? navy : const Color(0xFF7A8296))),
             const SizedBox(height: 3),
@@ -131,7 +131,7 @@ class _HomeS extends State<Home> {
             centerTitle: true,
             shape: const Border(bottom: BorderSide(color: gold, width: 3)),
             leading: IconButton(icon: const Icon(Icons.home_rounded, size: 28), tooltip: 'الصفحة الرئيسية', onPressed: () => Navigator.pop(context)),
-            title: Image.asset('assets/splash/logo.webp', height: 46, errorBuilder: (_, __, ___) => const Text('خُطى للحج والعمرة', style: TextStyle(color: navy, fontWeight: FontWeight.w800))),
+            title: NetImg('${site}images/logo-header.webp', height: 42, errorBuilder: (_, __, ___) => const Text('همسة للسياحة', style: TextStyle(color: navy, fontWeight: FontWeight.w800))),
             actions: [
               IconButton(icon: const Icon(Icons.photo_library_outlined), tooltip: 'الصور', onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GalleryPage()))),
               IconButton(icon: const Icon(Icons.support_agent), tooltip: 'تواصل معنا', onPressed: () => showContact(context)),
@@ -278,7 +278,7 @@ class _OffersS extends State<OffersPage> {
               height: 175,
               child: Stack(fit: StackFit.expand, children: [
                 NetImg(catImg(c), fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: navy)),
-                const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x14000000), Color(0xDD05384F)]))),
+                const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x14000000), Color(0xDD14295F)]))),
                 if (c.key == 'tayseer') PositionedDirectional(top: 12, end: 12, child: logoChip()),
                 PositionedDirectional(
                   bottom: 12, start: 16, end: 16,
@@ -298,7 +298,7 @@ class _OffersS extends State<OffersPage> {
                 Wrap(spacing: 8, runSpacing: 6, children: [for (final p in c.perks) _pill(p)]),
                 const SizedBox(height: 14),
                 Row(children: [
-                  Text(n == 0 ? 'قريبًا' : '$n ${n > 2 ? 'عروض' : 'عرض'} متاحة', style: const TextStyle(color: Color(0xFF8A5A10), fontWeight: FontWeight.bold)),
+                  Text(n == 0 ? 'قريبًا' : '$n ${n > 2 ? 'عروض' : 'عرض'} متاحة', style: const TextStyle(color: Color(0xFF8A6700), fontWeight: FontWeight.bold)),
                   const Spacer(),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
@@ -316,7 +316,7 @@ class _OffersS extends State<OffersPage> {
 
   Widget _pill(String t) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-        decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFECD2A0))),
+        decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE6D594))),
         child: Text(t, style: const TextStyle(fontSize: 12.5, color: navy, fontWeight: FontWeight.w600)),
       );
 
@@ -331,7 +331,7 @@ class _OffersS extends State<OffersPage> {
             height: 200,
             child: Stack(fit: StackFit.expand, children: [
               NetImg(catImg(c), fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: navy)),
-              const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x33000000), Color(0xE605384F)]))),
+              const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x33000000), Color(0xE614295F)]))),
               PositionedDirectional(
                 top: 12, start: 12,
                 child: Material(
@@ -364,7 +364,7 @@ class _OffersS extends State<OffersPage> {
           const SizedBox(width: 8),
           const Text('العروض المتاحة', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: navy)),
           const Spacer(),
-          Text('${list.length}', style: const TextStyle(color: Color(0xFF8A5A10), fontWeight: FontWeight.bold, fontSize: 16)),
+          Text('${list.length}', style: const TextStyle(color: Color(0xFF8A6700), fontWeight: FontWeight.bold, fontSize: 16)),
         ]),
       ),
       if (list.isEmpty) const Padding(padding: EdgeInsets.all(32), child: Center(child: Text('مفيش عروض دلوقتي، تابعنا قريب'))),
@@ -378,7 +378,7 @@ class _OffersS extends State<OffersPage> {
         return Container(
           margin: const EdgeInsets.only(top: 12),
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [navy, Color(0xFF036180)]), borderRadius: BorderRadius.circular(22)),
+          decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [navy, Color(0xFF24448F)]), borderRadius: BorderRadius.circular(22)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               logoChip(h: 62),
@@ -424,13 +424,13 @@ class _OffersS extends State<OffersPage> {
         return Container(
           margin: const EdgeInsets.only(top: 12),
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(22), border: Border.all(color: const Color(0xFFECD2A0))),
+          decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(22), border: Border.all(color: const Color(0xFFE6D594))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('برامج الحج · موسم 1448 هـ', style: TextStyle(color: navy, fontSize: 19, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             const Text('تسعة برامج لموسم 1448 هجريًا: حج بري واقتصادي وسياحي بمستويات تناسب كل ميزانية. كل الأسعار للفرد في الغرفة الرباعية أو الخماسية.', style: TextStyle(height: 1.7)),
             const SizedBox(height: 12),
-            const Text('كل البرامج تشمل', style: TextStyle(color: Color(0xFF8A5A10), fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text('كل البرامج تشمل', style: TextStyle(color: Color(0xFF8A6700), fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 6),
             _check('ندوات دينية بالشرح التفصيلي للمناسك طوال فترة البرنامج'),
             _check('المزارات الدينية وجميع المناسك بصحبة مشرفين دينيين'),
@@ -460,7 +460,7 @@ class _OffersS extends State<OffersPage> {
         return Container(
           margin: const EdgeInsets.only(top: 12),
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(22), border: Border.all(color: const Color(0xFFECD2A0))),
+          decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(22), border: Border.all(color: const Color(0xFFE6D594))),
           child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('يعني إيه عمرة الكاش؟', style: TextStyle(color: navy, fontSize: 19, fontWeight: FontWeight.w800)),
             SizedBox(height: 6),
@@ -545,7 +545,7 @@ class OfferCard extends StatelessWidget {
             height: 200,
             child: Stack(fit: StackFit.expand, children: [
               if (img.isNotEmpty) NetImg(img, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: navy)) else Container(color: navy),
-              const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0xE605384F)], stops: [.35, 1]))),
+              const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0xE614295F)], stops: [.35, 1]))),
               if (price.isNotEmpty)
                 PositionedDirectional(
                   top: 12, end: 12,
@@ -589,7 +589,7 @@ class OfferSheet extends StatelessWidget {
       ClipRRect(borderRadius: BorderRadius.circular(12), child: NetImg(offerImg(o), height: 190, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
       const SizedBox(height: 10),
       Text('${o['title']}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy)),
-      if ('${o['price'] ?? ''}'.isNotEmpty) Text('${o['price']}', style: const TextStyle(fontSize: 20, color: Color(0xFF8A5A10), fontWeight: FontWeight.bold)),
+      if ('${o['price'] ?? ''}'.isNotEmpty) Text('${o['price']}', style: const TextStyle(fontSize: 20, color: Color(0xFF8A6700), fontWeight: FontWeight.bold)),
       const SizedBox(height: 8),
       for (final e in rows.entries) if ('${e.value ?? ''}'.isNotEmpty) ListTile(dense: true, title: Text(e.key), trailing: Text('${e.value}')),
       if ('${o['details'] ?? ''}'.isNotEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${o['details']}', style: const TextStyle(height: 1.8))),
@@ -716,7 +716,7 @@ class PhotoViewer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.black,
-        appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white, title: const Text('')),
+        appBar: AppBar(backgroundColor: Colors.black, title: const Text('')),
         body: PageView.builder(
           controller: PageController(initialPage: start), itemCount: items.length,
           itemBuilder: (_, k) => Column(children: [
@@ -744,7 +744,7 @@ class _ConfettiPainter extends CustomPainter {
   final Animation<double> t;
   final List<_Confetti> parts;
   _ConfettiPainter(this.t, this.parts) : super(repaint: t);
-  static const cols = [gold, Colors.white, Color(0xFF8FB0D6), Color(0xFFE9A97B), Color(0xFFF5CF8A)];
+  static const cols = [gold, Colors.white, Color(0xFF8FB0D6), Color(0xFFE9A97B), Color(0xFFFFE08A)];
   @override
   void paint(Canvas c, Size s) {
     for (final p in parts) {
@@ -796,7 +796,7 @@ class _WinS extends State<WinnersPage> with SingleTickerProviderStateMixin {
           height: 236,
           child: Stack(fit: StackFit.expand, children: [
             NetImg('${site}images/gallery/qora-1-t.webp', fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: navy)),
-            const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x9905384F), Color(0xF005384F)]))),
+            const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x9914295F), Color(0xF014295F)]))),
             Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _ConfettiPainter(fx, parts)))),
             Center(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -824,16 +824,16 @@ class _WinS extends State<WinnersPage> with SingleTickerProviderStateMixin {
     final prize = _s(w['الجائزة']).isNotEmpty ? _s(w['الجائزة']) : _s(w['المجاني']);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: const Color(0xFFC98A1D).withOpacity(.22), blurRadius: 16, offset: const Offset(0, 6))]),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: const Color(0xFFD49B00).withOpacity(.22), blurRadius: 16, offset: const Offset(0, 6))]),
       clipBehavior: Clip.antiAlias,
       child: IntrinsicHeight(
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Container(width: 7, decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [gold, Color(0xFFC98A1D)]))),
+          Container(width: 7, decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [gold, Color(0xFFE09A00)]))),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Container(
               width: 54, height: 54,
-              decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFFF5CF8A), gold, Color(0xFFC98A1D)]), boxShadow: [BoxShadow(color: Color(0x55C98A1D), blurRadius: 8)]),
+              decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFFFFE08A), gold, Color(0xFFE09A00)]), boxShadow: [BoxShadow(color: Color(0x55D49B00), blurRadius: 8)]),
               child: const Icon(Icons.emoji_events, color: navy, size: 28),
             ),
           ),
@@ -853,7 +853,7 @@ class _WinS extends State<WinnersPage> with SingleTickerProviderStateMixin {
                   if (prize.isNotEmpty)
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFECD2A0))),
+                      decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFE6D594))),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [const Text('🎁', style: TextStyle(fontSize: 12)), const SizedBox(width: 5), Flexible(child: Text(prize, style: const TextStyle(color: Color(0xFF6B4F00), fontSize: 12, fontWeight: FontWeight.w700)))]),
                     ),
                 ]),
@@ -891,8 +891,8 @@ class _WinS extends State<WinnersPage> with SingleTickerProviderStateMixin {
               filled: true,
               fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(vertical: 14),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: const BorderSide(color: Color(0xFFECD2A0))),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: const BorderSide(color: Color(0xFFECD2A0))),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: const BorderSide(color: Color(0xFFE6D594))),
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: const BorderSide(color: Color(0xFFE6D594))),
               focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: const BorderSide(color: gold, width: 2)),
             ),
             onChanged: (v) => setState(() => q = v.trim()),
@@ -985,7 +985,7 @@ class _LiveS extends State<LivePage> with SingleTickerProviderStateMixin {
     final when = '${c['when'] ?? ''}'.trim();
     return Stack(fit: StackFit.expand, children: [
       NetImg('${site}images/kaaba-day.webp', fit: BoxFit.cover, errorBuilder: (_, __, ___) => Container(color: navy)),
-      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xCC05384F), Color(0xF005384F)]))),
+      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xCC14295F), Color(0xF014295F)]))),
       Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           AnimatedBuilder(
@@ -1041,7 +1041,7 @@ class _LiveS extends State<LivePage> with SingleTickerProviderStateMixin {
           padding: const EdgeInsets.all(3.5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
-            gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: live ? const [Color(0xFFD93025), gold, Color(0xFFD93025)] : const [gold, Color(0xFFC98A1D)]),
+            gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: live ? const [Color(0xFFD93025), gold, Color(0xFFD93025)] : const [gold, Color(0xFFE09A00)]),
             boxShadow: [BoxShadow(color: (live ? const Color(0xFFD93025) : navy).withOpacity(.35), blurRadius: 22, offset: const Offset(0, 10))],
           ),
           child: ClipRRect(
@@ -1056,9 +1056,9 @@ class _LiveS extends State<LivePage> with SingleTickerProviderStateMixin {
           child: Container(
             margin: const EdgeInsets.only(top: 16),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFECD2A0))),
+            decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFE6D594))),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Icon(Icons.campaign_outlined, color: Color(0xFF8A5A10), size: 26),
+              const Icon(Icons.campaign_outlined, color: Color(0xFF8A6700), size: 26),
               const SizedBox(width: 10),
               Expanded(child: Text(note, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.7, color: Color(0xFF4A3A00)))),
             ]),
@@ -1157,7 +1157,7 @@ class AdminPage extends StatelessWidget {
   Widget build(BuildContext context) => DefaultTabController(
         length: 3,
         child: Scaffold(
-          appBar: AppBar(title: const Text('لوحة الإدارة'), bottom: const TabBar(labelColor: navy, unselectedLabelColor: Colors.black54, indicatorColor: gold, tabs: [Tab(text: 'الطلبات'), Tab(text: 'العروض'), Tab(text: 'البث')])),
+          appBar: AppBar(title: const Text('لوحة الإدارة'), bottom: const TabBar(labelColor: gold, unselectedLabelColor: Colors.white70, indicatorColor: gold, tabs: [Tab(text: 'الطلبات'), Tab(text: 'العروض'), Tab(text: 'البث')])),
           body: const TabBarView(children: [AdminLeads(), AdminOffers(), AdminLive()]),
         ),
       );

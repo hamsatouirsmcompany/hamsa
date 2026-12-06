@@ -7,7 +7,7 @@ const site = 'https://hamsatouirsmcompany.github.io/hamsa/';
 const apiUrl = 'https://script.google.com/macros/s/AKfycbxRr2PYw2kkY9TiAGVT0MfswIBsxYPtrVuRBvXjzrOTVdr7ueGHOSLjHkUEZkshPmEOFg/exec';
 const waNumber = '201026666454';
 const landline = '034214929';
-final mapsUrl = 'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('37 بهاء الدين الغتوري سيدي جابر الإسكندرية')}';
+final mapsUrl = 'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('همسة للسياحة 37 بهاء الدين الغتوري سيدي جابر الإسكندرية')}';
 
 Future<void> open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 Future<void> whatsapp(String text) => open('https://wa.me/$waNumber?text=${Uri.encodeComponent(text)}');
@@ -113,7 +113,7 @@ String? liveSrc(String u) {
   return null;
 }
 
-// صفحة التشغيل: البث + لوجو الشركة، ومن غير أي طريق للخروج على YouTube/Facebook
+// صفحة التشغيل: البث + لوجو همسة، ومن غير أي طريق للخروج على YouTube/Facebook
 String liveHtml(String s) {
   final yt = s.contains('youtube-nocookie.com'), fb = s.contains('facebook.com');
   final frame = yt ? 'position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px);pointer-events:none' : 'position:absolute;left:0;top:0;width:100%;height:100%';
@@ -121,8 +121,8 @@ String liveHtml(String s) {
   final mute = yt ? '<button class="um" id="um">🔊 تشغيل الصوت</button>' : '';
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'
       'html,body{margin:0;height:100%;background:#000;overflow:hidden}.w{position:relative;width:100%;height:100%;overflow:hidden}iframe{border:0}'
-      '.lg{position:absolute;top:8px;right:8px;z-index:3;pointer-events:none;background:rgba(255,255,255,.93);border-radius:10px;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.lg img{height:36px;display:block}'
-      '.um{position:absolute;bottom:10px;left:10px;z-index:3;border:0;border-radius:20px;padding:8px 14px;background:#e7a131;color:#05384f;font:700 13px sans-serif}'
+      '.lg{position:absolute;top:8px;right:8px;z-index:3;pointer-events:none;background:rgba(11,23,56,.55);border-radius:10px;padding:4px 8px}.lg img{height:28px;display:block}'
+      '.um{position:absolute;bottom:10px;left:10px;z-index:3;border:0;border-radius:20px;padding:8px 14px;background:#f5c50f;color:#14295f;font:700 13px sans-serif}'
       '.sh{position:absolute;left:0;right:0;top:0;height:56px;z-index:2}</style></head><body><div class="w">'
       '<iframe src="$s" style="$frame" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
       '$shield<span class="lg"><img src="${site}images/logo-live.webp"></span>$mute</div>'

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'api.dart';
 import 'main.dart';
 
-const _navy = Color(0xFF05384F), _gold = Color(0xFFE7A131), _tint = Color(0xFFFFF4DE), _green = Color(0xFF1F7A4D);
+const _navy = Color(0xFF14295F), _gold = Color(0xFFF5C50F), _tint = Color(0xFFFFF8DC), _green = Color(0xFF1F7A4D);
 
 // ---------------- شاشة "تواصل معنا" (واتساب / تليفون / لوكيشن) ----------------
 void showContact(BuildContext context) {
@@ -12,12 +12,12 @@ void showContact(BuildContext context) {
     showDragHandle: true,
     builder: (_) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('تواصل مع خُطى للحج والعمرة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _navy))),
+        const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('تواصل مع همسة للسياحة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _navy))),
         ListTile(
           leading: const Icon(Icons.chat, color: Color(0xFF1F9D55)),
           title: const Text('واتساب'),
           subtitle: const Text('01026666454', textDirection: TextDirection.ltr, textAlign: TextAlign.start),
-          onTap: () => whatsapp('السلام عليكم، أرغب في الاستفسار عن برامج خُطى للحج والعمرة'),
+          onTap: () => whatsapp('السلام عليكم، أرغب في الاستفسار عن برامج همسة للسياحة'),
         ),
         ListTile(
           leading: const Icon(Icons.call, color: _navy),
@@ -197,7 +197,7 @@ class _SplashS extends State<SplashPage> with TickerProviderStateMixin {
                                     child: Container(
                                       padding: const EdgeInsets.all(14),
                                       decoration: BoxDecoration(color: Colors.white.withOpacity(.92), borderRadius: BorderRadius.circular(28), boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 24, offset: Offset(0, 8))]),
-                                      child: Image.asset('assets/splash/logo.webp', width: 210, errorBuilder: (_, __, ___) => NetImg('${site}images/logo-header.webp', width: 180, errorBuilder: (_, __, ___) => const Padding(padding: EdgeInsets.all(18), child: Text('خُطى', style: TextStyle(fontSize: 52, fontWeight: FontWeight.bold, color: _navy))))),
+                                      child: NetImg('${site}images/logo-login.webp', width: 190, errorBuilder: (_, __, ___) => NetImg('${site}images/logo-header.webp', width: 180, errorBuilder: (_, __, ___) => const Padding(padding: EdgeInsets.all(18), child: Text('همسة', style: TextStyle(fontSize: 52, fontWeight: FontWeight.bold, color: _navy))))),
                                     ),
                                   ),
                                 ),
@@ -461,16 +461,16 @@ class _ScenePainter extends CustomPainter {
     }
     _text(c, 'المدينة المنورة', Offset(xMad, back + 10), 11, Colors.white);
 
-    // مبنى الشركة في مصر
+    // مبنى شركة همسة في مصر
     final co = Rect.fromLTWH(xCo - 24, back - 58, 48, 58);
-    c.drawRRect(RRect.fromRectAndRadius(co, const Radius.circular(3)), _vgrad(co, const Color(0xFF045873), _navy));
+    c.drawRRect(RRect.fromRectAndRadius(co, const Radius.circular(3)), _vgrad(co, const Color(0xFF1D3A80), _navy));
     for (var r = 0; r < 3; r++) {
       for (var k = 0; k < 4; k++) {
         c.drawRect(Rect.fromLTWH(co.left + 6 + k * 10.5, co.top + 26 + r * 10, 6, 5), _fill(_gold.withOpacity(.9)));
       }
     }
     c.drawRect(Rect.fromLTWH(xCo - 1, co.top - 10, 2, 10), _fill(Colors.white70));
-    _text(c, 'خُطى', Offset(xCo, co.top + 12), 12.5, _gold);
+    _text(c, 'همسة', Offset(xCo, co.top + 12), 12.5, _gold);
     _text(c, 'مصر', Offset(xCo, back + 10), 11, Colors.white);
 
     // الطيارتين (كل دورة مرتين): واحدة لمكة وواحدة للمدينة
