@@ -197,7 +197,7 @@ class _SplashS extends State<SplashPage> with TickerProviderStateMixin {
                                     child: Container(
                                       padding: const EdgeInsets.all(14),
                                       decoration: BoxDecoration(color: Colors.white.withOpacity(.92), borderRadius: BorderRadius.circular(28), boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 24, offset: Offset(0, 8))]),
-                                      child: NetImg('${site}images/logo-login.webp', width: 190, errorBuilder: (_, __, ___) => NetImg('${site}images/logo-header.webp', width: 180, errorBuilder: (_, __, ___) => const Padding(padding: EdgeInsets.all(18), child: Text('همسة', style: TextStyle(fontSize: 52, fontWeight: FontWeight.bold, color: _navy))))),
+                                      child: Image.asset('assets/splash/logo.webp', width: 210, errorBuilder: (_, __, ___) => NetImg('${site}images/logo-header.webp', width: 180, errorBuilder: (_, __, ___) => const Padding(padding: EdgeInsets.all(18), child: Text('همسة', style: TextStyle(fontSize: 52, fontWeight: FontWeight.bold, color: _navy))))),
                                     ),
                                   ),
                                 ),

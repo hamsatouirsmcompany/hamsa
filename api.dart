@@ -121,7 +121,7 @@ String liveHtml(String s) {
   final mute = yt ? '<button class="um" id="um">🔊 تشغيل الصوت</button>' : '';
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'
       'html,body{margin:0;height:100%;background:#000;overflow:hidden}.w{position:relative;width:100%;height:100%;overflow:hidden}iframe{border:0}'
-      '.lg{position:absolute;top:8px;right:8px;z-index:3;pointer-events:none;background:rgba(11,23,56,.55);border-radius:10px;padding:4px 8px}.lg img{height:28px;display:block}'
+      '.lg{position:absolute;top:8px;right:8px;z-index:3;pointer-events:none;background:rgba(255,255,255,.93);border-radius:10px;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.lg img{height:36px;display:block}'
       '.um{position:absolute;bottom:10px;left:10px;z-index:3;border:0;border-radius:20px;padding:8px 14px;background:#f5c50f;color:#14295f;font:700 13px sans-serif}'
       '.sh{position:absolute;left:0;right:0;top:0;height:56px;z-index:2}</style></head><body><div class="w">'
       '<iframe src="$s" style="$frame" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'

@@ -131,7 +131,7 @@ class _HomeS extends State<Home> {
             centerTitle: true,
             shape: const Border(bottom: BorderSide(color: gold, width: 3)),
             leading: IconButton(icon: const Icon(Icons.home_rounded, size: 28), tooltip: 'الصفحة الرئيسية', onPressed: () => Navigator.pop(context)),
-            title: NetImg('${site}images/logo-header.webp', height: 42, errorBuilder: (_, __, ___) => const Text('همسة للسياحة', style: TextStyle(color: navy, fontWeight: FontWeight.w800))),
+            title: Image.asset('assets/splash/logo.webp', height: 46, errorBuilder: (_, __, ___) => const Text('همسة للسياحة', style: TextStyle(color: navy, fontWeight: FontWeight.w800))),
             actions: [
               IconButton(icon: const Icon(Icons.photo_library_outlined), tooltip: 'الصور', onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GalleryPage()))),
               IconButton(icon: const Icon(Icons.support_agent), tooltip: 'تواصل معنا', onPressed: () => showContact(context)),
